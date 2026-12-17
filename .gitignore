@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# isolated scratch index used only for QA (see VECTOR_INDEX_PATH in
+# lib/vector-store.ts) - never the real, committed data/index.json
+data/index.test.json
+
+# secrets - only .env.example is committed
+.env
+.env.*
+!.env.example
+.env.local
+
+
+.vercel
+.DS_Store

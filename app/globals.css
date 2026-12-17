@@ -1,0 +1,1253 @@
+:root {
+  --bg: #f5f3ee;
+  --paper: #faf9f6;
+  --ink: #111111;
+  --muted: #686868;
+  --rule: #cfcbc3;
+  --accent: #b3412a;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --danger-soft: #f3e3df;
+
+  /* Named --display/--body/--mono (not --font-display/etc.) on purpose:
+     next/font sets --font-display/--font-body/--font-mono on <html> itself,
+     and :root IS <html>, so redeclaring those same names here with a
+     fallback chain would self-reference and make the property invalid. */
+  --display: var(--font-display), "Playfair Display", Georgia, serif;
+  --body: var(--font-body), "Inter", system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shell-max: 100rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* ---------- Shell ---------- */
+
+.shell {
+  width: 100%;
+}
+
+.shell-inner {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta-block .kicker {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.meta-block-value {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-top {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 1rem;
+  text-align: center;
+}
+
+.masthead-title {
+  font-size: clamp(1.6rem, 4.2vw, 2.75rem);
+  letter-spacing: 0.01em;
+}
+
+.masthead-subtitle {
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.masthead-edition {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.4rem, 2vw, 1.5rem);
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: clamp(0.5rem, 1.65vw, 0.7rem);
+  letter-spacing: clamp(0.02em, 0.25vw, 0.06em);
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.masthead-edition span:nth-child(2) {
+  text-align: center;
+}
+
+.masthead-edition span:last-child {
+  text-align: right;
+}
+
+/* ---------- Navigation ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Mobile-first: two compact rows (brand+CTA, then nav links) instead of
+   letting one crowded row wrap unpredictably into 2-3 ragged lines. At the
+   desktop breakpoint below, header-top-row's wrapper disappears (display:
+   contents) and `order` restores the exact original single-row sequence -
+   brand, nav, CTA - so the desktop header is visually unchanged. */
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.brand {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .header-top-row {
+    display: contents;
+  }
+  .brand {
+    order: 1;
+    margin-right: auto;
+  }
+  .header-inner nav {
+    order: 2;
+  }
+  .nav-talk {
+    order: 3;
+  }
+  .nav-list {
+    justify-content: flex-start;
+    gap: 1.75rem;
+  }
+}
+
+.nav-list a {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -0.35rem;
+  height: 1px;
+  background: var(--ink);
+  transition: right 0.25s ease;
+}
+
+.nav-list a:hover {
+  color: var(--ink);
+}
+
+.nav-list a:hover::after {
+  right: 0;
+}
+
+/* .nav-talk was previously left as a bare <button> (no border/padding/
+   font-size of its own), so it rendered with the browser's default button
+   box - large enough that at 320-375px, squeezed by flex-shrink next to
+   .brand, its text wrapped into 2-3 lines instead of staying a compact
+   pill. Styled here as a small bordered button using the same tokens as
+   .chat-launcher (paper/ink/mono), so it reads as one deliberate action at
+   every width instead of ever wrapping. */
+.nav-talk {
+  font-family: var(--mono) !important;
+  color: var(--ink) !important;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  line-height: 1.1;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-talk:hover {
+  background: var(--ink);
+  color: var(--paper) !important;
+}
+
+.nav-talk::after {
+  display: none;
+}
+
+/* ---------- Front page (hero) ---------- */
+
+.front-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* A 12-column grid needs 11 gaps - at a fixed 2rem that's 352px of gap
+     alone, more than the entire viewport at 320-360px, forcing the grid
+     wider than its container even with empty/zero-width tracks (confirmed
+     by direct measurement: emptying every item's content did not change
+     the overflow, only shrinking the gap did). Fluid instead of fixed, so
+     it stays 2rem at the desktop widths this was designed for. Same fix
+     applied to every other 12-column grid in this file for the same reason. */
+  gap: clamp(0.75rem, 4vw, 2rem);
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(4rem, 9vw, 9rem);
+}
+
+.front-page-main {
+  grid-column: span 12;
+}
+
+.front-page-case {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.front-page-case .accent {
+  color: var(--accent);
+}
+
+.front-page-name {
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+  line-height: 1.02;
+}
+
+.front-page-subhead {
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.front-page-headline {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  max-width: 32rem;
+}
+
+.front-page-role {
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  max-width: 26rem;
+}
+
+.front-page-role strong {
+  font-weight: 600;
+}
+
+.front-page-role span {
+  color: var(--muted);
+}
+
+.front-page-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.front-page-actions a {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.2rem;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.front-page-actions a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateX(0.2rem);
+}
+
+.the-desk {
+  grid-column: span 12;
+  padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.the-desk-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.the-desk-focus ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.the-desk-focus li {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 64rem) {
+  .front-page-main {
+    grid-column: span 8;
+  }
+  .the-desk {
+    grid-column: 10 / span 3;
+    padding-top: 0;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+    padding-left: 2rem;
+  }
+}
+
+/* ---------- Section scaffolding ---------- */
+
+.section {
+  padding-block: clamp(3.5rem, 9vw, 6.5rem);
+  border-top: 1px solid var(--ink);
+}
+
+.section-head {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+.section-dek {
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------- About / What I build ---------- */
+
+.about-editorial {
+  max-width: 52rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.about-editorial .pull {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  line-height: 1;
+}
+
+.build-list {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 40rem) {
+  .build-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.build-list li {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- Selected work / case files ---------- */
+
+.case {
+  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.case:first-child {
+  border-top: 0;
+}
+
+.case-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.case-exhibit {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-number {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--rule);
+}
+
+.case-title {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  margin-bottom: 0.35rem;
+}
+
+.case-kind {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.case-desc {
+  font-size: 1.02rem;
+  color: var(--ink);
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Fluid column-gap - see the explanation on .front-page. */
+  gap: 1rem clamp(0.75rem, 4vw, 2rem);
+}
+
+.case-field {
+  grid-column: span 6;
+}
+
+@media (max-width: 26rem) {
+  .case-field {
+    grid-column: span 12;
+  }
+}
+
+.case-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.case-tech span:not(:last-child)::after {
+  content: "\00b7";
+  margin-left: 0.5rem;
+  color: var(--rule);
+}
+
+.case-status-value {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.case-actions {
+  grid-column: span 12;
+  margin-top: 1rem;
+}
+
+.case-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.2rem;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.case-actions a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateX(0.25rem);
+}
+
+/* ---------- The lab report ---------- */
+
+.lab-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+@media (min-width: 40rem) {
+  .lab-table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .lab-table {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.lab-row .kicker {
+  display: block;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.lab-row ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lab-row li {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+
+/* ---------- Career ledger ---------- */
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Fluid column-gap - see the explanation on .front-page. */
+  gap: 1rem clamp(0.75rem, 4vw, 2rem);
+  padding-block: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-row:first-child {
+  border-top: 0;
+}
+
+.ledger-dates {
+  grid-column: span 12;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ledger-body {
+  grid-column: span 12;
+}
+
+.ledger-role {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  margin-bottom: 0.3rem;
+}
+
+.ledger-org {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.ledger-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 40rem;
+}
+
+.ledger-bullets li {
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.ledger-bullets li::before {
+  content: "\2014";
+  position: absolute;
+  left: 0;
+  color: var(--rule);
+}
+
+@media (min-width: 60rem) {
+  .ledger-dates {
+    grid-column: span 3;
+  }
+  .ledger-body {
+    grid-column: 5 / span 8;
+  }
+}
+
+/* ---------- Contact / the desk is open ---------- */
+
+.contact-headline {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.contact-prompt {
+  max-width: 34rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  max-width: 40rem;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  transition: padding-left 0.2s ease;
+}
+
+.contact-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-row:hover {
+  padding-left: 0.6rem;
+}
+
+.contact-row .kicker {
+  min-width: 6rem;
+}
+
+.contact-row-value {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  color: var(--ink);
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.contact-arrow {
+  font-family: var(--mono);
+  color: var(--muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-row:hover .contact-row-value {
+  color: var(--accent);
+}
+
+.contact-row:hover .contact-arrow {
+  color: var(--accent);
+  transform: translateX(0.25rem);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  padding-block: clamp(2.5rem, 6vw, 3.5rem);
+  /* Room so the fixed chat launcher never sits on top of the footer content. */
+  padding-bottom: 7rem;
+}
+
+.footer-masthead {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.footer-role {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-links a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.footer-copyright {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- Chat launcher: "The Desk" ---------- */
+
+.chat-launcher {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--rule);
+  line-height: 1.3;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chat-launcher-ask {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chat-launcher-talk {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.chat-launcher-arrow {
+  color: var(--accent);
+}
+
+.chat-launcher:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--rule);
+}
+
+.chat-launcher:hover .chat-launcher-ask {
+  color: var(--rule);
+}
+
+.chat-launcher:hover .chat-launcher-arrow {
+  color: var(--accent);
+}
+
+@media (max-width: 30rem) {
+  .chat-launcher {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding: 0.6rem 0.85rem;
+    box-shadow: 2px 2px 0 var(--rule);
+  }
+  .chat-launcher-talk {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- Chat panel: the research desk ---------- */
+
+.chat-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: 25.5rem;
+  height: min(37rem, calc(100vh - 2.5rem));
+  height: min(37rem, calc(100dvh - 2.5rem));
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.16);
+  overflow: hidden;
+}
+
+@media (max-width: 30rem) {
+  .chat-panel {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100dvh;
+    border-width: 0;
+    box-shadow: none;
+  }
+}
+
+.chat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem 1rem 1.1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.chat-header h2 {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.chat-header p {
+  margin-top: 0.25rem;
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.chat-close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  background: transparent;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.chat-close:hover {
+  border-color: var(--ink);
+  background: var(--bg);
+}
+
+.chat-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding: 0 1.1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat-empty {
+  padding-top: 1.25rem;
+}
+
+.chat-empty p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: column;
+}
+
+.suggestions button {
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.84rem;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.suggestions li:last-child button {
+  border-bottom: 1px solid var(--rule);
+}
+
+.suggestions button:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.msg {
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.chat-log > .msg:first-child {
+  border-top: 0;
+}
+
+.msg-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.msg-user .msg-label {
+  color: var(--ink);
+}
+
+.msg p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.msg-user p {
+  font-weight: 500;
+}
+
+.msg .msg-sources {
+  margin-top: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px dotted var(--rule);
+}
+
+.msg-sources-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rule);
+}
+
+.msg-sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.msg-sources-list span {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.msg-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dots span {
+  width: 4px;
+  height: 4px;
+  background: var(--muted);
+  animation: blink 1.2s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
+    opacity: 0.6;
+  }
+  .chat-launcher,
+  .case-title,
+  .case-actions a,
+  .front-page-actions a,
+  .contact-row,
+  .contact-arrow {
+    transition: none;
+  }
+}
+
+.chat-error {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.chat-error p {
+  margin-bottom: 0.6rem;
+  color: var(--danger);
+}
+
+.chat-error button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chat-error button:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--paper);
+}
+
+.chat-form {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1.1rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  /* 16px stops iOS Safari from zooming the page when the input is focused. */
+  font-size: 1rem;
+  font-family: var(--body);
+}
+
+.chat-form input[readonly] {
+  opacity: 0.6;
+}
+
+.chat-form button[type="submit"] {
+  flex: none;
+  padding: 0 1.25rem;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.chat-form button[type="submit"]:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chat-form button[type="submit"]:disabled,
+.suggestions button:disabled,
+.chat-error button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

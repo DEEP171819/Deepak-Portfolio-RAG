@@ -1,0 +1,174 @@
+[
+  {
+    "id": 1,
+    "category": "project",
+    "question": "What is ChatWithPDF?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-chatwithpdf.md"
+    ],
+    "mustInclude": [
+      "ChatWithPDF"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "project",
+    "question": "What is DeployFlow?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-deployflow.md"
+    ],
+    "mustInclude": [
+      "DeployFlow"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "project",
+    "question": "What is Hiring Lens?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-hiring-lens.md"
+    ],
+    "mustInclude": [
+      "Hiring Lens"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "project",
+    "question": "What is Resumely-ATS?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-resumely-ats.md"
+    ],
+    "mustInclude": [
+      "Resumely-ATS"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "factual",
+    "question": "Where does Deepak study?",
+    "behavior": "answer",
+    "expectedSources": [
+      "cv.md"
+    ],
+    "mustInclude": [
+      "GLA University"
+    ]
+  },
+  {
+    "id": 6,
+    "category": "suggestion",
+    "question": "How does ChatWithPDF use RAG?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-chatwithpdf.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "ChromaDB",
+      "Phi-3"
+    ]
+  },
+  {
+    "id": 7,
+    "category": "suggestion",
+    "question": "How does Resumely-ATS use AI?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-resumely-ats.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "Gemini",
+      "resume"
+    ]
+  },
+  {
+    "id": 8,
+    "category": "suggestion",
+    "question": "What certifications has Deepak earned?",
+    "behavior": "answer",
+    "expectedSources": [
+      "certifications.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "Simplilearn",
+      "DevOps",
+      "Cisco"
+    ]
+  },
+  {
+    "id": 9,
+    "category": "suggestion",
+    "question": "What is Deepak's educational background?",
+    "behavior": "answer",
+    "expectedSources": [
+      "cv.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "GLA University",
+      "8.02"
+    ]
+  },
+  {
+    "id": 10,
+    "category": "suggestion",
+    "question": "What did Deepak do during DevOps training?",
+    "behavior": "answer",
+    "expectedSources": [
+      "cv.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "Word Count Analyzer"
+    ]
+  },
+  {
+    "id": 11,
+    "category": "suggestion",
+    "question": "What does DeployFlow automate?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-deployflow.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "Jenkins",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": 12,
+    "category": "suggestion",
+    "question": "How does Hiring Lens rank resumes?",
+    "behavior": "answer",
+    "expectedSources": [
+      "project-hiring-lens.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "TF-IDF",
+      "cosine similarity"
+    ]
+  },
+  {
+    "id": 13,
+    "category": "suggestion",
+    "question": "What are Deepak's achievements?",
+    "behavior": "answer",
+    "expectedSources": [
+      "cv.md",
+      "faq.md"
+    ],
+    "mustInclude": [
+      "500",
+      "NCC"
+    ]
+  }
+]
