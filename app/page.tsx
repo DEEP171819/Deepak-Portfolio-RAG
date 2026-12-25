@@ -197,7 +197,7 @@ export default function Home() {
             <div className="front-page-actions">
               <a href="#work">Read the work &rarr;</a>
               <a href="#contact">Get in touch &rarr;</a>
-              <a href="/DeepakSingh_GLAU_CS.pdf" download>Download resume &rarr;</a>
+              <a href="/DeepakSingh_GLAU_CS(Resume).pdf" download>Download resume &rarr;</a>
             </div>
           </div>
 
